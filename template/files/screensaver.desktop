@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=Disable Screen Blanking
-Exec=sh -c "for i in 1 2 3 4 5 6 7 8 9 10 11 12; do sleep 2.5; xset s off; xset s noblank; xset -dpms; done"
+Exec=sh -c "sleep 2; xset s off; xset s noblank; xset -dpms"
 Hidden=false
 NoDisplay=true
 X-GNOME-Autostart-enabled=true
