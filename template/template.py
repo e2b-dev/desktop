@@ -87,6 +87,11 @@ template = (
     .make_dir("/home/user/.config/xfce4/xfconf/xfce-perchannel-xml/")
     .make_dir("/home/user/.config/autostart")
     .run_cmd("update-desktop-database /usr/share/applications/")
+    # No background apt runs in sandboxes: they compete for CPU and hold the dpkg
+    # lock against the user's own installs.
+    .run_cmd(
+        "systemctl mask apt-daily.timer apt-daily-upgrade.timer unattended-upgrades.service"
+    )
     # Copy all configuration files
     .copy_items(
         [
@@ -109,6 +114,28 @@ template = (
             CopyItem(
                 src="screensaver.desktop",
                 dest="/home/user/.config/autostart/screensaver.desktop",
+            ),
+            # Agents and live views must never find a blanked or locked screen,
+            # and nothing needs power management in a sandbox.
+            CopyItem(
+                src="xfce4-screensaver.xml",
+                dest="/home/user/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-screensaver.xml",
+            ),
+            CopyItem(
+                src="autostart-disable-xfce4-screensaver.desktop",
+                dest="/home/user/.config/autostart/xfce4-screensaver.desktop",
+            ),
+            CopyItem(
+                src="autostart-disable-xscreensaver.desktop",
+                dest="/home/user/.config/autostart/xscreensaver.desktop",
+            ),
+            CopyItem(
+                src="autostart-disable-xfce4-power-manager.desktop",
+                dest="/home/user/.config/autostart/xfce4-power-manager.desktop",
+            ),
+            CopyItem(
+                src="20auto-upgrades",
+                dest="/etc/apt/apt.conf.d/20auto-upgrades",
             ),
             CopyItem(
                 src="firefox-policies.json",
