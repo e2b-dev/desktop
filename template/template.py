@@ -110,6 +110,17 @@ template = (
                 src="screensaver.desktop",
                 dest="/home/user/.config/autostart/screensaver.desktop",
             ),
+            # Never blank on idle (agents and live views would see a black screen):
+            # the screensaver doesn't start on idle, and the power manager keeps the X
+            # screen-saver timeout at 0. Explicit locking still works.
+            CopyItem(
+                src="xfce4-screensaver.xml",
+                dest="/home/user/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-screensaver.xml",
+            ),
+            CopyItem(
+                src="xfce4-power-manager.xml",
+                dest="/home/user/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-power-manager.xml",
+            ),
             CopyItem(
                 src="firefox-policies.json",
                 dest="/usr/lib/firefox-esr/distribution/policies.json",
