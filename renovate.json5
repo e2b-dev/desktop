@@ -8,7 +8,9 @@
     // keep GitHub Actions pinned to commit SHAs (supply-chain hardening)
     'helpers:pinGitHubActionDigests',
   ],
-  dependencyDashboard: true,
+  dependencyDashboard: {
+    enabled: true,
+  },
   // let it fly for now, we've got a lot to catch up on
   //  schedule: [
   //    "0 * * * *"
